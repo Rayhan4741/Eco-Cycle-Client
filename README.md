@@ -7,3 +7,6 @@ Smart Waste Collection & Recycling Platform — Next.js App Router Frontend.
 - TypeScript & Tailwind CSS v4
 - Better Auth React Client (JWT)
 - Recharts, Framer Motion, React Hook Form & Zod
+
+## Environment Variables
+Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_AUTH_URL`.
