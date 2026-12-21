@@ -13,3 +13,8 @@ Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_API_URL` and `NEX
 
 ## Public & Auth Routes
 - `/`, `/about`, `/services`, `/waste-categories`, `/login`, `/register`
+
+## Role Dashboards
+- Customer: `/dashboard` (pickup wizard, tracking, SSLCommerz payments, profile)
+- Operator: `/operator/dashboard` (scheduling, weighing, recycling)
+- Admin: `/admin/dashboard` (analytics, categories, operators, areas, requests)
