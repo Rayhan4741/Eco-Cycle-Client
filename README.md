@@ -10,3 +10,6 @@ Smart Waste Collection & Recycling Platform — Next.js App Router Frontend.
 
 ## Environment Variables
 Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_AUTH_URL`.
+
+## Public & Auth Routes
+- `/`, `/about`, `/services`, `/waste-categories`, `/login`, `/register`
