@@ -18,3 +18,8 @@ Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_API_URL` and `NEX
 - Customer: `/dashboard` (pickup wizard, tracking, SSLCommerz payments, profile)
 - Operator: `/operator/dashboard` (scheduling, weighing, recycling)
 - Admin: `/admin/dashboard` (analytics, categories, operators, areas, requests)
+
+## Scripts
+- `npm run dev` — start development server
+- `npm run build` — production build
+- `npm start` — run production server
