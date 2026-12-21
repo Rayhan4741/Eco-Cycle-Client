@@ -23,3 +23,6 @@ Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_API_URL` and `NEX
 - `npm run dev` — start development server
 - `npm run build` — production build
 - `npm start` — run production server
+
+## Deployment
+Deploy directly to Vercel by setting `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_AUTH_URL` to your live Express backend URL.
