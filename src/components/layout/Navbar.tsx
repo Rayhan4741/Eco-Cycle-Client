@@ -50,7 +50,11 @@ export function Navbar() {
 
   const dashboardHref = getDashboardPath(user?.role);
   const profileHref =
-    user?.role === "CUSTOMER" ? "/dashboard/profile" : dashboardHref;
+    user?.role === "CUSTOMER"
+      ? "/dashboard/profile"
+      : user?.role === "OPERATOR"
+      ? "/operator/profile"
+      : dashboardHref;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur">

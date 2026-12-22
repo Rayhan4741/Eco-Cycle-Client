@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { toast } from "sonner";
-import { UserPlus, Search, Power, Trash2, Eye } from "lucide-react";
+import { UserPlus, Search, Power, Trash2, Eye, Pencil } from "lucide-react";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { ADMIN_NAV } from "@/components/layout/AdminNav";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,6 +11,7 @@ import { Input, Label, Select } from "@/components/ui/input";
 import { Badge, RequestStatusBadge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { ImageUploadField } from "@/components/ui/image-upload";
 import { Pagination } from "@/components/ui/pagination";
 import { TableSkeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/api";
@@ -39,6 +40,14 @@ export default function AdminOperatorsPage() {
 
   const [deleteTarget, setDeleteTarget] = useState<UserProfile | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  const [editTarget, setEditTarget] = useState<UserProfile | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editPhone, setEditPhone] = useState("");
+  const [editAddress, setEditAddress] = useState("");
+  const [editImage, setEditImage] = useState("");
+  const [editActive, setEditActive] = useState(true);
+  const [updating, setUpdating] = useState(false);
 
   const loadOperators = useCallback(async () => {
     setLoading(true);
@@ -88,6 +97,40 @@ export default function AdminOperatorsPage() {
       toast.error(err instanceof Error ? err.message : "Failed to create operator.");
     } finally {
       setCreating(false);
+    }
+  };
+
+  const openEdit = (op: UserProfile) => {
+    setEditTarget(op);
+    setEditName(op.name || "");
+    setEditPhone(op.phone || "");
+    setEditAddress(op.address || "");
+    setEditImage(op.image || "");
+    setEditActive(op.isActive);
+  };
+
+  const handleUpdateOperator = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editTarget) return;
+    setUpdating(true);
+    try {
+      await apiRequest(`/api/users/operators/${editTarget._id}`, {
+        method: "PATCH",
+        body: {
+          name: editName.trim(),
+          phone: editPhone.trim(),
+          address: editAddress.trim(),
+          image: editImage.trim(),
+          isActive: editActive,
+        },
+      });
+      toast.success("Operator updated successfully.");
+      setEditTarget(null);
+      loadOperators();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update operator.");
+    } finally {
+      setUpdating(false);
     }
   };
 
@@ -233,8 +276,17 @@ export default function AdminOperatorsPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => openDetails(op._id)}
+                            title="View details"
                           >
                             <Eye className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => openEdit(op)}
+                            title="Edit operator"
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
                           </Button>
                           <Button
                             size="sm"
@@ -306,6 +358,57 @@ export default function AdminOperatorsPage() {
             </Button>
             <Button type="submit" loading={creating}>
               Create Operator
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Edit Operator Modal */}
+      <Modal
+        open={Boolean(editTarget)}
+        onClose={() => setEditTarget(null)}
+        title="Edit Operator Information"
+        description={editTarget?.email}
+      >
+        <form onSubmit={handleUpdateOperator} className="space-y-4">
+          <div>
+            <Label>Full Name *</Label>
+            <Input value={editName} onChange={(e) => setEditName(e.target.value)} required />
+          </div>
+          <div>
+            <Label>Phone Number *</Label>
+            <Input value={editPhone} onChange={(e) => setEditPhone(e.target.value)} required />
+          </div>
+          <div>
+            <Label>Hub / Address</Label>
+            <Input value={editAddress} onChange={(e) => setEditAddress(e.target.value)} />
+          </div>
+          <div>
+            <Label>Operator Profile Image (Optional)</Label>
+            <ImageUploadField
+              value={editImage}
+              onChange={setEditImage}
+              folder="ecocycle/operators"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              id="op-edit-active"
+              type="checkbox"
+              checked={editActive}
+              onChange={(e) => setEditActive(e.target.checked)}
+              className="h-4 w-4 accent-emerald-600"
+            />
+            <Label htmlFor="op-edit-active" className="mb-0">
+              Account Active
+            </Label>
+          </div>
+          <div className="flex justify-end gap-3 pt-2">
+            <Button type="button" variant="outline" onClick={() => setEditTarget(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={updating}>
+              Save Changes
             </Button>
           </div>
         </form>
